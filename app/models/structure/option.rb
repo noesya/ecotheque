@@ -7,7 +7,7 @@
 #  in_use     :boolean          default(FALSE)
 #  name       :string
 #  position   :integer
-#  slug       :string           indexed
+#  slug       :string           uniquely indexed
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  item_id    :uuid             not null, indexed
