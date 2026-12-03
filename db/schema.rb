@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_16_100849) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_173420) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "unaccent"
@@ -444,6 +444,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_16_100849) do
     t.datetime "updated_at", null: false
     t.boolean "in_use", default: false
     t.index ["item_id"], name: "index_structure_options_on_item_id"
+    t.index ["slug"], name: "index_structure_options_on_slug", unique: true
   end
 
   create_table "structure_options_values", id: false, force: :cascade do |t|

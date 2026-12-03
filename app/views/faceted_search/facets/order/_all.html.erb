@@ -14,7 +14,7 @@
             selected = facet.value_selected?(identifier)
           %>
           <li>
-          <%= link_to label, path, class: class_names("dropdown-item", "dropdown-item--selected": selected) %>
+          <%= link_to label, path, class: class_names("dropdown-item", "dropdown-item--selected": selected), rel: 'nofollow' %>
           </li>
         <% end %>
       </ul>

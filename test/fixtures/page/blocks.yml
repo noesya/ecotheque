@@ -2,12 +2,10 @@
 
 one:
   page: one
-  kind: 1
+  kind: text
   position: 1
-  data: 
 
 two:
   page: two
-  kind: 1
+  kind: text
   position: 1
-  data: 

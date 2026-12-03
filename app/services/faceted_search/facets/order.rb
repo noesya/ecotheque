@@ -13,6 +13,11 @@ module FacetedSearch
       source
     end
 
+    # Un tri n'est pas un filtre : non compté dans la limite de valeurs sélectionnées
+    def selected_values_count
+      0
+    end
+
     def value_selected?(value)
       params == value
     end

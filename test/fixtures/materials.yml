@@ -1,9 +1,13 @@
 one:
-  name: MyString
-  slug: MyString
-  description: MyText
+  name: Bois de réemploi
+  slug: bois-de-reemploi
+  description: Bois issu de démontages
+  published: true
+  regions: one
 
 two:
-  name: MyString
-  slug: MyString
-  description: MyText
+  name: Textile recyclé
+  slug: textile-recycle
+  description: Textile issu de costumes
+  published: true
+  regions: two

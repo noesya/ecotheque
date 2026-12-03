@@ -1,15 +1,66 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# Pages attendues par le header, le footer, l'accueil et le sitemap (Page::*_INTERNAL_IDENTIFIER)
 
 one:
-  name: MyString
-  path: MyString
-  description: MyText
-  internal_identifier: MyString
-  parent: one
+  name: Accueil
+  path: accueil
+  slug: accueil
+  description: Page d'accueil
+  internal_identifier: home
+  position: 1
 
 two:
-  name: MyString
-  path: MyString
-  description: MyText
-  internal_identifier: MyString
+  name: Boîte à outils
+  path: boite-a-outils
+  slug: boite-a-outils
+  description: Ressources
+  internal_identifier: boite-a-outils
+  position: 2
+
+toolbox_child:
+  name: Guide
+  path: boite-a-outils/guide
+  slug: guide
+  description: Un guide
+  position: 1
   parent: two
+
+lab:
+  name: Le lab
+  path: le-lab
+  slug: le-lab
+  description: Le laboratoire
+  internal_identifier: le-lab
+  position: 3
+
+donation:
+  name: Faire un don
+  path: faire-un-don
+  slug: faire-un-don
+  description: Soutenir l'écothèque
+  internal_identifier: donation
+  position: 4
+
+cgu:
+  name: CGU
+  path: cgu
+  slug: cgu
+  description: Conditions générales d'utilisation
+  internal_identifier: cgu
+  position: 5
+
+legal:
+  name: Mentions légales
+  path: mentions-legales
+  slug: mentions-legales
+  description: Mentions légales
+  internal_identifier: mentions-legales
+  position: 6
+
+contact:
+  name: Contact
+  path: contact
+  slug: contact
+  description: Nous contacter
+  internal_identifier: contact
+  position: 7

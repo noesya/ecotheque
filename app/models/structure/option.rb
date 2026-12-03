@@ -7,7 +7,7 @@
 #  in_use     :boolean          default(FALSE)
 #  name       :string
 #  position   :integer
-#  slug       :string
+#  slug       :string           indexed
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  item_id    :uuid             not null, indexed
@@ -15,6 +15,7 @@
 # Indexes
 #
 #  index_structure_options_on_item_id  (item_id)
+#  index_structure_options_on_slug     (slug) UNIQUE
 #
 # Foreign Keys
 #
