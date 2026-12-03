@@ -1,13 +1,15 @@
 one:
-  name: MyString
-  slug: MyString
-  hint: MyText
+  name: Réemploi
+  slug: reemploi
+  hint: Réutilisation des matériaux
   position: 1
   item: one
+  in_use: true
 
 two:
-  name: MyString
-  slug: MyString
-  hint: MyText
+  name: Bois
+  slug: bois
+  hint: Matière bois
   position: 1
   item: two
+  in_use: true

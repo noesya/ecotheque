@@ -14,24 +14,30 @@ module FacetedSearch
       item.to_s
     end
 
+    # Chargées une seule fois : any? et each dans les partials ne relancent pas de requête
     def values
-      item.options.in_use
+      @values ||= item.options.in_use.load
     end
 
     def find_by
       :slug
     end
 
+    # Semi-jointure (WHERE id IN (sous-requête)) plutôt qu'une jointure :
+    # les lignes ne sont pas multipliées, pas besoin de DISTINCT ni d'alias de tables
+    # pour combiner plusieurs items.
+    # SELECT ... WHERE actors.id IN (
+    #   SELECT structure_values.about_id FROM structure_values
+    #   INNER JOIN structure_options_values ... INNER JOIN structure_options ...
+    #   WHERE structure_values.about_type = 'Actor' AND structure_options.slug IN (...)
+    # )
     def add_scope(scope)
       return scope if params_array.blank?
-      alias_suffix = "_#{item.id.gsub('-', '_')}"
-      model = facets.class_name.safe_constantize
-      options_table_alias = model.connection.quote_column_name("structure_options#{alias_suffix}")
-      scope.joins(model.structure_join_chain(alias_suffix)).where(options_table_alias => { id: structure_options_selected })
-    end
-
-    def structure_options_selected
-      params_array.map { |slug| Structure::Option.find_by(slug: slug) }
+      model = scope.all.klass
+      ids = Structure::Value.joins(:options)
+                            .where(about_type: model.name, structure_options: { slug: params_array })
+                            .select(:about_id)
+      scope.where(id: ids)
     end
   end
 end

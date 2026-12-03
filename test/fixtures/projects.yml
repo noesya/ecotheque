@@ -1,9 +1,13 @@
 one:
-  name: MyString
-  slug: MyString
-  description: MyText
+  name: Exposition itinérante
+  slug: exposition-itinerante
+  description: Scénographie démontable
+  published: true
+  regions: one
 
 two:
-  name: MyString
-  slug: MyString
-  description: MyText
+  name: Festival d'été
+  slug: festival-d-ete
+  description: Décors réutilisés
+  published: true
+  regions: two

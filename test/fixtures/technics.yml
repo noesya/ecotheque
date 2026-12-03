@@ -1,11 +1,11 @@
 one:
-  name: MyString
-  slug: MyString
-  description: MyText
-  published_by: one
+  name: Assemblage sans colle
+  slug: assemblage-sans-colle
+  description: Assemblage démontable
+  published: true
 
 two:
-  name: MyString
-  slug: MyString
-  description: MyText
-  published_by: two
+  name: Teinture végétale
+  slug: teinture-vegetale
+  description: Teinture sans solvant
+  published: true

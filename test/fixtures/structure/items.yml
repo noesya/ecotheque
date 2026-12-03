@@ -1,0 +1,13 @@
+one:
+  name: Familles
+  slug: familles
+  about_class: Actor
+  kind: options
+  position: 1
+
+two:
+  name: Matière
+  slug: matiere
+  about_class: Material
+  kind: option
+  position: 1

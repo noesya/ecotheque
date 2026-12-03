@@ -1,5 +1,11 @@
-one: {}
-# column: value
-#
-two: {}
-# column: value
+one:
+  email: one@example.com
+  first_name: Camille
+  last_name: Martin
+  confirmed_at: <%= Time.zone.now %>
+
+two:
+  email: two@example.com
+  first_name: Dominique
+  last_name: Bernard
+  confirmed_at: <%= Time.zone.now %>

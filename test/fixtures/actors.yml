@@ -1,11 +1,13 @@
 one:
-  name: MyString
-  slug: MyString
-  description: MyText
-  region: one
+  name: Ressourcerie du spectacle
+  slug: ressourcerie-du-spectacle
+  description: Collecte et revente de décors
+  published: true
+  regions: one
 
 two:
-  name: MyString
-  slug: MyString
-  description: MyText
-  region: two
+  name: Atelier de scénographie
+  slug: atelier-de-scenographie
+  description: Conception de décors
+  published: true
+  regions: two

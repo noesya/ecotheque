@@ -2,16 +2,13 @@
 
 one:
   user: one
-  about: one
-  about_type: About
-  reply_to: one
-  title: MyString
-  text: MyText
+  about: one (Actor)
+  title: Super ressource
+  text: Merci pour le partage
 
 two:
   user: two
-  about: two
-  about_type: About
-  reply_to: two
-  title: MyString
-  text: MyText
+  about: one (Actor)
+  reply_to: one
+  title: Réponse
+  text: Avec plaisir

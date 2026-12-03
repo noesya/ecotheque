@@ -10,17 +10,14 @@ class ActorsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  test "should get new" do
-    get new_actor_url
+  test "should get index in a region" do
+    get actors_url(region_slug: regions(:one).slug)
     assert_response :success
   end
 
-  test "should create actor" do
-    assert_difference("Actor.count") do
-      post actors_url, params: { actor: { description: @actor.description, name: @actor.name, region_id: @actor.region_id, slug: @actor.slug } }
-    end
-
-    assert_redirected_to actor_url(Actor.last)
+  test "should get map" do
+    get map_actors_url
+    assert_response :success
   end
 
   test "should show actor" do
@@ -28,21 +25,39 @@ class ActorsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  test "should get edit" do
-    get edit_actor_url(@actor)
+  test "should get glossary" do
+    get options_actors_url
     assert_response :success
   end
 
-  test "should update actor" do
-    patch actor_url(@actor), params: { actor: { description: @actor.description, name: @actor.name, region_id: @actor.region_id, slug: @actor.slug } }
-    assert_redirected_to actor_url(@actor)
+  test "should get option" do
+    option = structure_options(:one)
+    get option_actors_url(item_slug: option.item.slug, option_slug: option.slug)
+    assert_response :success
+    assert_includes response.body, @actor.name
   end
 
-  test "should destroy actor" do
-    assert_difference("Actor.count", -1) do
-      delete actor_url(@actor)
-    end
+  test "should filter with facets" do
+    get actors_url, params: { facets: { familles: structure_options(:one).slug } }
+    assert_response :success
+    assert_includes response.body, @actor.name
+    assert_not_includes response.body, actors(:two).name
+  end
 
-    assert_redirected_to actors_url
+  test "should accept the maximum number of facet values" do
+    values = Array.new(FacetedSearch::Facets.max_selected_values) { |i| "option-#{i}" }.join(',')
+    get actors_url, params: { facets: { familles: values } }
+    assert_response :success
+  end
+
+  test "should refuse too many facet values" do
+    values = Array.new(FacetedSearch::Facets.max_selected_values + 1) { |i| "option-#{i}" }.join(',')
+    get actors_url, params: { facets: { familles: values } }
+    assert_response :bad_request
+  end
+
+  test "should not count the search by name in facet values" do
+    get actors_url, params: { facets: { name: 'a,' * 20 } }
+    assert_response :success
   end
 end

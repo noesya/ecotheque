@@ -1,9 +1,7 @@
 one:
   user: one
-  about: one
-  about_type: About
+  about: one (Actor)
 
 two:
   user: two
-  about: two
-  about_type: About
+  about: one (Project)
